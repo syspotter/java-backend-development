@@ -1,0 +1,4 @@
+# A first attempt: the full JDK and the fat jar in one layer, running as root.
+FROM eclipse-temurin:25-jdk
+COPY target/shop-docker-1.0.0-SNAPSHOT.jar app.jar
+ENTRYPOINT ["java", "-jar", "app.jar"]

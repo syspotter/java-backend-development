@@ -5,8 +5,10 @@ K="kubectl -n shop"
 pods() {
   $K get pods -l app=shop -o custom-columns='POD:.metadata.name,READY:.status.containerStatuses[0].ready,RESTARTS:.status.containerStatuses[0].restartCount'
 }
+FORWARDS=()
 forward() { # forward local port $1 to target $2 and wait until it answers
   $K port-forward "$2" "$1:${3:-80}" > /dev/null 2>&1 &
+  FORWARDS+=($!); disown
   for i in $(seq 1 20); do curl -s "localhost:$1/actuator/health" > /dev/null && return; sleep 0.5; done
 }
 
@@ -44,11 +46,11 @@ kubectl -n shop patch configmap shop-config --type merge -p '{"data":{"greeting"
 curl -s localhost:8080/api/info; echo
 $K rollout restart deployment/shop
 $K rollout status deployment/shop --timeout=120s
-kill $(jobs -p) 2> /dev/null
+kill "${FORWARDS[@]}" 2> /dev/null; FORWARDS=()
 forward 8082 service/shop
 curl -s localhost:8082/api/info; echo
 pods
 
 echo "== 7. Clean up"
-kill $(jobs -p) 2> /dev/null
+kill "${FORWARDS[@]}" 2> /dev/null; FORWARDS=()
 kubectl delete namespace shop

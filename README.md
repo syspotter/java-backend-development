@@ -1,8 +1,11 @@
 # Java Backend Development
 
-Runnable example projects for the **Master Java Backend Development** course. Each folder is a complete,
-independent project that goes with one lesson: it builds on its own, has its own `README.md`, and most come
-with a `try-it.sh` script that runs the lesson's demo and prints the output shown in the article.
+Runnable example projects for the [**Master Java Backend Development**](https://www.syspotter.com/courses/java-backend-development)
+course. Read the lessons at **[syspotter.com/courses/java-backend-development](https://www.syspotter.com/courses/java-backend-development)**.
+
+Each folder is a complete, independent project that goes with one lesson: it builds on its own, has its own
+`README.md`, and most come with a `try-it.sh` script that runs the lesson's demo and prints the output shown
+in the article.
 
 All projects use **Java 25**, **Spring Boot 4.2** (Spring Framework 7) and **Maven**.
 
